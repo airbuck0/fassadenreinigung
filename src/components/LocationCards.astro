@@ -1,0 +1,51 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  limit?: number;
+  class?: string;
+}
+
+const { limit = 0, class: className = '' } = Astro.props;
+const locations = limit > 0 ? siteConfig.locations.slice(0, limit) : siteConfig.locations;
+---
+
+<section class="py-16 md:py-24 bg-white" id="standorte">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Unsere Standorte</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading">
+        Fassadenreinigung in Ihrer Region
+      </h2>
+      <p class="mt-4 text-text-muted max-w-2xl mx-auto">
+        Wir sind in der ganzen Deutschschweiz für Sie da. Professionelle Fassadenreinigung vor Ort.
+      </p>
+    </div>
+
+    <div class={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 ${className}`}>
+      {locations.map(loc => (
+        <a
+          href={`/standorte/${loc.slug}`}
+          class="group flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-primary/30 hover:shadow-md bg-white transition-all duration-300"
+        >
+          <div class="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          </div>
+          <div>
+            <span class="font-semibold text-sm text-primary group-hover:text-primary-light transition-colors">Fassadenreinigung {loc.name}</span>
+            <span class="block text-xs text-text-muted">{loc.canton}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {limit > 0 && siteConfig.locations.length > limit && (
+      <div class="text-center mt-8">
+        <a href="/standorte" class="inline-flex items-center gap-2 text-primary font-semibold hover:text-accent transition-colors">
+          Alle {siteConfig.locations.length} Standorte anzeigen
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    )}
+  </div>
+</section>

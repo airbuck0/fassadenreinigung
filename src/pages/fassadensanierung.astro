@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Wann ist eine Fassadensanierung nötig?', answer: 'Eine Fassadensanierung ist empfehlenswert, wenn der Verputz Risse zeigt, Farbe abblättert, die Beschichtung kreidet, Feuchtigkeit eindringt oder die Fassade trotz Reinigung fleckig bleibt. Auch nach starkem Algen-, Moos- oder Flechtenbefall, der die Oberfläche angegriffen hat, ist eine Sanierung sinnvoll. Unser Fachteam beurteilt den Zustand bei der kostenlosen Besichtigung.' },
+  { question: 'Was ist der Unterschied zwischen Fassadenreinigung und Fassadensanierung?', answer: 'Eine Fassadenreinigung entfernt oberflächliche Verschmutzungen wie Algen, Moos, Russ und Graffiti. Eine Fassadensanierung geht tiefer: Hier werden Schäden am Verputz repariert, die Beschichtung erneuert und die Fassade langfristig mit einer Schutzbeschichtung versehen. Oft empfehlen wir nach der Reinigung zusätzlich eine Sanierung, wenn strukturelle Schäden vorhanden sind.' },
+  { question: 'Was kostet eine Fassadensanierung?', answer: 'Die Kosten hängen stark vom Zustand der Fassade und dem Umfang der Arbeiten ab. Einfache Schutzbeschichtungen beginnen ab CHF 8.-/m², umfassende Sanierungen mit Verputzreparatur liegen höher. Nach der kostenlosen Besichtigung erstellen wir eine detaillierte und verbindliche Offerte.' },
+  { question: 'Wie lange hält eine Fassadensanierung?', answer: 'Eine fachgerecht durchgeführte Fassadensanierung mit hochwertiger Schutzbeschichtung hält in der Regel 15-25 Jahre. Die Lebensdauer hängt von der Exposition (Himmelsrichtung, Witterung), dem verwendeten Material und der Qualität der Ausführung ab. Regelmässige Reinigung verlängert die Haltbarkeit zusätzlich.' },
+  { question: 'Kann man Reinigung und Sanierung kombinieren?', answer: 'Ja, das ist sogar unser empfohlenes Vorgehen. Wir reinigen zuerst die Fassade gründlich und beurteilen dann den Zustand der Oberfläche. Anschliessend führen wir die notwendigen Sanierungsarbeiten durch und tragen eine Schutzbeschichtung auf. Sie erhalten alles aus einer Hand – effizient und kostensparend.' },
+];
+---
+
+<Layout
+  title="Fassadensanierung Schweiz | Renovation & Schutz | Offerte einholen"
+  description="Professionelle Fassadensanierung in der Schweiz ✓ Renovation ✓ Schutzbeschichtung ✓ Werterhaltung ✓ Kostenlose Beratung!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Renovation & Schutz</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Fassadensanierung – <span class="text-accent">Renovation</span> & langfristiger Schutz
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Risse im Verputz? Abblätternde Farbe? Unsere Fassadensanierung renoviert, schützt und wertet Ihre Immobilie nachhaltig auf – <strong>professionell und mit Garantie</strong>.
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Kostenlose Beratung anfordern
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Kostenlose Besichtigung</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Langfristiger Schutz</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Werterhaltung</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Fassadensanierung – Wann ist eine Renovation notwendig?</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Jede Fassade ist der Witterung und Umwelteinflüssen ausgesetzt. Im Laufe der Jahre entstehen Risse, der Verputz wird brüchig, Farbe blättert ab und Feuchtigkeit dringt ein. Wenn eine einfache <a href="/fassadenreinigung" class="text-accent hover:text-accent-dark underline">Fassadenreinigung</a> nicht mehr ausreicht, ist eine professionelle <strong class="text-primary">Fassadensanierung</strong> die richtige Lösung. Sie renoviert die beschädigte Oberfläche, schützt die Bausubstanz und gibt Ihrem Gebäude seine ursprüngliche Ausstrahlung zurück.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Wann braucht Ihre Fassade eine Sanierung?</h3>
+        <p>Folgende Anzeichen deuten darauf hin, dass eine Fassadensanierung sinnvoll ist:</p>
+        <ul class="space-y-2 pl-0 list-none">
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Risse im Verputz</strong> – Haarrisse oder tiefere Risse, die Feuchtigkeit durchlassen</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Abblätternde Farbe</strong> – Die Beschichtung löst sich von der Oberfläche</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Kreidende Oberfläche</strong> – Beim Berühren bleibt Farbpulver an der Hand</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Feuchte Wände</strong> – Wasser dringt durch die beschädigte Fassade ins Mauerwerk</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Hartnäckige Verfärbungen</strong> – Flecken, die sich trotz Reinigung nicht entfernen lassen</span></li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Fassadenreinigung oder Fassadensanierung?</h3>
+        <p>Die Grenze zwischen Reinigung und Sanierung ist fliessend. Eine <strong class="text-primary">Fassadenreinigung</strong> entfernt oberflächliche Verschmutzungen – Algen, Moos, Russ, Staub und <a href="/graffiti-entfernung" class="text-accent hover:text-accent-dark underline">Graffiti</a>. Die Fassadensanierung geht weiter: Hier werden strukturelle Schäden behoben, der Verputz ausgebessert und eine schützende Beschichtung aufgetragen. In der Praxis beginnt jede Sanierung mit einer gründlichen Reinigung, um den tatsächlichen Zustand der Fassade beurteilen zu können.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Unser Ablauf bei der Fassadensanierung</h3>
+        <ol class="list-decimal pl-6 space-y-3">
+          <li><strong>Kostenlose Besichtigung:</strong> Wir begutachten den Zustand Ihrer Fassade vor Ort und dokumentieren alle Schäden. Sie erhalten eine ehrliche Einschätzung, ob eine Reinigung ausreicht oder eine Sanierung notwendig ist.</li>
+          <li><strong>Detaillierte Offerte:</strong> Basierend auf der Besichtigung erstellen wir eine verbindliche Offerte mit allen notwendigen Arbeiten und Materialien – ohne versteckte Kosten.</li>
+          <li><strong>Reinigung und Vorbereitung:</strong> Zuerst wird die Fassade professionell gereinigt. Lose Teile werden entfernt, Risse freigelegt und die Oberfläche für die Sanierung vorbereitet.</li>
+          <li><strong>Reparatur und Renovation:</strong> Risse werden fachgerecht geschlossen, beschädigte Verputzstellen ausgebessert und bei Bedarf die gesamte Beschichtung erneuert.</li>
+          <li><strong>Schutzbeschichtung:</strong> Zum Abschluss wird eine hochwertige Schutzimprägnierung aufgetragen, die Ihre Fassade für 15-25 Jahre vor Witterung, Algen und Verschmutzung schützt.</li>
+        </ol>
+
+        <p class="pt-4">Informieren Sie sich auch über unsere <a href="/fassadenreinigung-kosten" class="text-accent hover:text-accent-dark underline">Fassadenreinigung Kosten</a> oder nutzen Sie unseren Komplettservice für <a href="/dach-fassadenreinigung" class="text-accent hover:text-accent-dark underline">Dach- und Fassadenreinigung</a>. Wir sind in <a href="/standorte/zuerich" class="text-accent hover:text-accent-dark underline">Zürich</a>, <a href="/standorte/bern" class="text-accent hover:text-accent-dark underline">Bern</a>, <a href="/standorte/basel" class="text-accent hover:text-accent-dark underline">Basel</a>, <a href="/standorte/luzern" class="text-accent hover:text-accent-dark underline">Luzern</a> und an 14 weiteren Standorten für Sie da.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title="Fassade renovationsbedürftig? Wir beraten Sie kostenlos!" subtitle="Professionelle Fassadensanierung mit Schutzbeschichtung – für langfristigen Werterhalt Ihrer Immobilie." />
+  <FAQ items={faqItems} title="Häufige Fragen zur Fassadensanierung" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Fassadensanierung anfragen</h2>
+          <p class="text-text-muted mb-6 text-lg">Lassen Sie Ihre Fassade von Profis beurteilen und sanieren. Kostenlose Erstberatung.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Fassadensanierung Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Fassadensanierung",
+    "description": "Professionelle Fassadensanierung und Renovation in der Schweiz. Verputzreparatur, Schutzbeschichtung und Werterhaltung für Ihre Immobilie.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "price": "8",
+      "unitText": "pro m²",
+      "name": "Fassadensanierung",
+      "description": "Fassadensanierung mit Schutzbeschichtung ab CHF 8.-/m²"
+    }
+  })} />
+</Layout>

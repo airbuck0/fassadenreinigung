@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Welche Fassadentypen können gereinigt werden?', answer: 'Wir reinigen alle gängigen Fassadentypen: Verputzfassaden (Mineral- und Kunstharzputz), Klinkerfassaden, Natursteinfassaden (Sandstein, Kalkstein, Granit), Sichtbetonfassaden, WDVS/Wärmedämmverbundsysteme, Glasfassaden und Metallfassaden. Für jeden Fassadentyp setzen wir die passende Reinigungsmethode ein.' },
+  { question: 'Wie wird eine Fassade professionell gereinigt?', answer: 'Je nach Fassadentyp und Verschmutzung setzen wir verschiedene Methoden ein: Niederdruckreinigung mit biologisch abbaubaren Reinigungsmitteln, Dampfreinigung, Trockeneisstrahlen oder chemische Reinigung. Hochdruckreinigung wird nur bei robusten Oberflächen wie Beton oder Klinker eingesetzt. Vor jeder Reinigung wird die optimale Methode bei der Besichtigung festgelegt.' },
+  { question: 'Wie lange dauert eine Fassadenreinigung?', answer: 'Die Dauer hängt von der Grösse und dem Verschmutzungsgrad ab. Ein Einfamilienhaus ist in der Regel in 1-2 Tagen gereinigt. Mehrfamilienhäuser benötigen 2-4 Tage, Gewerbegebäude 3-5 Tage. Den genauen Zeitrahmen erhalten Sie in unserer Offerte.' },
+  { question: 'Kann die Fassade bei der Reinigung beschädigt werden?', answer: 'Nein, bei professioneller Reinigung nicht. Wir analysieren den Fassadentyp und wählen die schonendste Methode. Deshalb arbeiten wir bevorzugt mit Niederdruck statt Hochdruck. Unsere erfahrenen Fachkräfte wissen genau, welche Methode für welche Oberfläche geeignet ist.' },
+  { question: 'Muss ich nach der Reinigung etwas beachten?', answer: 'Wir empfehlen nach der Reinigung eine Schutzbeschichtung oder Imprägnierung auftragen zu lassen. Diese verhindert, dass sich Algen, Moos und Verschmutzungen schnell wieder ansiedeln, und verlängert das Reinigungsergebnis deutlich. Details hierzu besprechen wir bei der Besichtigung.' },
+];
+---
+
+<Layout
+  title="Fassadenreinigung Schweiz | Alle Fassadentypen | Kostenlose Offerte"
+  description="Professionelle Fassadenreinigung für alle Fassadentypen ✓ Verputz, Klinker, Naturstein ✓ Umweltfreundlich ✓ Erfahrene Spezialisten ✓ Jetzt kostenlose Offerte anfordern!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Professionelle Fassadenreinigung</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Fassadenreinigung – <span class="text-accent">Professionell & schonend</span> für jede Fassade
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ihre Fassade verdient die beste Pflege. Wir reinigen alle Fassadentypen <strong>schonend, gründlich und umweltfreundlich</strong> – mit Erfahrung und modernster Technik.
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Kostenlose Offerte anfordern
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Alle Fassadentypen</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Umweltfreundlich</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Ab CHF 3.-/m²</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Professionelle Fassadenreinigung für alle Gebäudetypen</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Eine <strong class="text-primary">professionelle Fassadenreinigung</strong> ist die effektivste Massnahme, um die Optik und den Wert Ihres Gebäudes zu erhalten. Im Laufe der Jahre lagern sich Schmutz, Russ, Staub, Algen, Moos und Flechten auf der Hausfassade ab. Diese biologischen und mineralischen Ablagerungen sind nicht nur ein ästhetisches Problem – sie greifen langfristig die Bausubstanz an und können zu kostspieligen Schäden führen. Mit einer fachgerechten Fassadenpflege beugen Sie diesem Prozess effektiv vor.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Warum professionelle Fassadenreinigung?</h3>
+        <p>Viele Gebäudebesitzer unterschätzen die Auswirkungen einer verschmutzten Fassade. Algenbefall und Moos halten Feuchtigkeit an der Fassade und fördern Frostschäden im Winter. Russpartikel aus dem Strassenverkehr haften tief in der Oberfläche und lassen die Fassade schnell altern. Eine regelmässige <strong class="text-primary">Fassadenreinigung</strong> schützt die Beschichtung, verhindert teure Sanierungen und steigert die Attraktivität Ihrer Immobilie. Studien zeigen: Eine gepflegte Fassade kann den Immobilienwert um bis zu 15% steigern.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Welche Fassadentypen reinigen wir?</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Verputzfassaden</h4>
+            <p class="text-sm">Mineral- und Kunstharzputz werden mit Niederdruckverfahren und speziellen Reinigungsmitteln behandelt. Besonders effektiv bei der Algenentfernung an Fassaden mit Wärmedämmung.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Klinker & Backstein</h4>
+            <p class="text-sm">Robuste Klinkerfassaden werden je nach Verschmutzung mit Dampf oder kontrolliertem Druck gereinigt. Ideal gegen Ausblühungen, Moos und Russablagerungen.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Naturstein</h4>
+            <p class="text-sm">Sandstein, Kalkstein und Granit erfordern besonders schonende Methoden. Wir verwenden spezielle Natursteinreiniger und Niederdruckverfahren zum Schutz der empfindlichen Oberflächen.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Sichtbeton & Glas</h4>
+            <p class="text-sm">Moderne Sichtbeton- und Glasfassaden reinigen wir mit speziellen Verfahren, die Schlieren und Streifen vermeiden. Für ein makelloses Ergebnis bei zeitgenössischer Architektur.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Unsere Reinigungsmethoden</h3>
+        <p>Jede Fassade ist anders – deshalb setzen wir auf massgeschneiderte Lösungen. Unsere Fachkräfte analysieren bei der kostenlosen Besichtigung den Fassadentyp, den Verschmutzungsgrad und die Umgebungsbedingungen. Folgende Methoden kommen zum Einsatz:</p>
+        <ul class="space-y-2 pl-0 list-none">
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Niederdruckreinigung</strong> – Schonend mit biologisch abbaubaren Mitteln, ideal für Verputz und WDVS</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Dampfreinigung</strong> – Für hartnäckige Verschmutzungen ohne aggressive Chemie</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Trockeneisstrahlen</strong> – Besonders schonend für empfindliche Oberflächen und denkmalgeschützte Gebäude</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Chemische Reinigung</strong> – Gezielte Behandlung bei starkem Algen- und Flechtenbefall</span></li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Fassadenreinigung: Ablauf und Dauer</h3>
+        <p>Unser bewährter Ablauf garantiert ein optimales Ergebnis: Nach der kostenlosen Besichtigung und Offerte beginnen wir mit einer Testfläche, um die ideale Methode zu bestätigen. Anschliessend wird die gesamte Fassade systematisch von oben nach unten gereinigt. Ein Einfamilienhaus ist in 1-2 Tagen fertig, Mehrfamilienhäuser in 2-4 Tagen. Auf Wunsch tragen wir danach eine <a href="/fassadensanierung" class="text-accent hover:text-accent-dark underline">Schutzbeschichtung</a> auf, die das Ergebnis jahrelang bewahrt.</p>
+
+        <p>Erfahren Sie mehr über unsere <a href="/fassadenreinigung-kosten" class="text-accent hover:text-accent-dark underline">Fassadenreinigung Kosten</a> oder informieren Sie sich über spezielle Services wie <a href="/graffiti-entfernung" class="text-accent hover:text-accent-dark underline">Graffiti Entfernung</a>, <a href="/fassadenreinigung-drohne" class="text-accent hover:text-accent-dark underline">Drohnenreinigung</a> und <a href="/dach-fassadenreinigung" class="text-accent hover:text-accent-dark underline">Dach- und Fassadenreinigung</a>. Wir sind in <a href="/standorte/zuerich" class="text-accent hover:text-accent-dark underline">Zürich</a>, <a href="/standorte/bern" class="text-accent hover:text-accent-dark underline">Bern</a>, <a href="/standorte/basel" class="text-accent hover:text-accent-dark underline">Basel</a> und vielen weiteren Standorten für Sie im Einsatz.</p>
+      </div>
+    </div>
+  </section>
+
+  <PricingTable />
+  <ProcessSteps />
+  <CTABanner title="Fassade verschmutzt? Wir reinigen professionell!" subtitle="Fordern Sie jetzt Ihre kostenlose Offerte an – unverbindlich und mit Vor-Ort-Besichtigung." />
+  <FAQ items={faqItems} title="Häufige Fragen zur Fassadenreinigung" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Kostenlose Offerte anfordern</h2>
+          <p class="text-text-muted mb-6 text-lg">Lassen Sie Ihre Fassade von Profis reinigen. Kontaktieren Sie uns für eine unverbindliche Beratung.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Fassadenreinigung Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Fassadenreinigung",
+    "description": "Professionelle Fassadenreinigung für alle Fassadentypen in der Schweiz. Verputz, Klinker, Naturstein, Sichtbeton, WDVS und Glasfassaden.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "CHF",
+      "lowPrice": "3",
+      "highPrice": "50",
+      "unitText": "pro m²",
+      "offers": [
+        { "@type": "Offer", "name": "Verputzfassade Reinigung", "price": "3", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Naturstein Reinigung", "price": "6", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Glasfassade Reinigung", "price": "8", "priceCurrency": "CHF", "unitText": "pro m²" }
+      ]
+    }
+  })} />
+</Layout>

@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import PricingTable from '../components/PricingTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Was kostet eine Fassadenreinigung pro m² in der Schweiz?', answer: 'Die Kosten für eine Fassadenreinigung in der Schweiz beginnen ab CHF 3.-/m² für einfache Verputzfassaden. Sichtbeton kostet ab CHF 4.-/m², Klinker ab CHF 5.-/m², Naturstein ab CHF 6.-/m² und Glasfassaden ab CHF 8.-/m². Diese Richtpreise hängen vom Verschmutzungsgrad, der Fassadenhöhe und der Zugänglichkeit ab. Für eine exakte Offerte besichtigen wir Ihr Objekt kostenlos.' },
+  { question: 'Was kostet die Fassadenreinigung für ein Einfamilienhaus?', answer: 'Für ein durchschnittliches Einfamilienhaus (ca. 150-250 m² Fassadenfläche) liegen die Kosten typischerweise zwischen CHF 600.- und CHF 2\'500.-, abhängig vom Fassadentyp, Verschmutzungsgrad und der gewählten Methode. Eine kostenlose Besichtigung gibt Ihnen Planungssicherheit mit einer verbindlichen Offerte.' },
+  { question: 'Was kostet die Fassadenreinigung für ein Mehrfamilienhaus?', answer: 'Die Kosten für die Reinigung eines Mehrfamilienhauses (ca. 400-800 m² Fassade) bewegen sich typischerweise zwischen CHF 1\'500.- und CHF 6\'000.-. Grössere Objekte profitieren oft von günstigeren m²-Preisen. Bei Gerüstbedarf kommen Gerüstkosten von CHF 15-40/m² hinzu, weshalb die Drohnenreinigung eine kosteneffiziente Alternative sein kann.' },
+  { question: 'Sind die Gerüstkosten im Preis enthalten?', answer: 'Unsere m²-Preise beziehen sich auf die reine Reinigungsleistung. Gerüstkosten fallen separat an, sofern ein Gerüst nötig ist. Bei Gebäuden bis 3 Stockwerke arbeiten wir oft mit Teleskopleitern oder Hebebühnen. Für höhere Gebäude empfehlen wir unsere Drohnenreinigung, die Gerüstkosten komplett einspart.' },
+  { question: 'Gibt es versteckte Kosten?', answer: 'Nein, bei Fassadenreinigungprofis gibt es keine versteckten Kosten. Sie erhalten nach der kostenlosen Besichtigung eine detaillierte und verbindliche Offerte, die alle Leistungen, Materialien und eventuelle Nebenkosten transparent auflistet. Es gibt keine nachträglichen Preiserhöhungen.' },
+  { question: 'Kann ich die Fassadenreinigung von der Steuer absetzen?', answer: 'In der Schweiz können Unterhalts- und Renovationskosten an Liegenschaften in vielen Kantonen als Liegenschaftsunterhaltskosten steuerlich geltend gemacht werden. Dies gilt auch für die professionelle Fassadenreinigung. Wir empfehlen, dies mit Ihrem Steuerberater oder der kantonalen Steuerverwaltung abzuklären. Wir stellen eine entsprechende Rechnung aus.' },
+];
+---
+
+<Layout
+  title="Fassadenreinigung Kosten Schweiz | Preise pro m² | Preisrechner 2026"
+  description="Was kostet Fassadenreinigung in der Schweiz? Preise ab CHF 3.-/m² ✓ Kosten pro m² ✓ Preisfaktoren ✓ Kostenlose Offerte einholen!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Transparente Preise – Keine versteckten Kosten</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Fassadenreinigung Kosten – <span class="text-accent">Transparente Preise</span> Schweiz
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Was kostet eine professionelle Fassadenreinigung? Bei uns erfahren Sie es vorab – <strong>transparent, fair und verbindlich</strong>. Preise ab CHF 3.-/m².
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Kostenlose Offerte anfordern
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Ab CHF 3.-/m²</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Kostenlose Besichtigung</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Verbindliche Offerte</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <PricingTable />
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Fassadenreinigung Preise Schweiz: Übersicht</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Die Kosten für eine professionelle <strong class="text-primary">Fassadenreinigung</strong> variieren je nach Fassadentyp, Grösse, Verschmutzungsgrad und Zugänglichkeit des Gebäudes. Wir haben eine transparente Übersicht zusammengestellt, damit Sie die <strong class="text-primary">Fassadenreinigung Preise in der Schweiz</strong> realistisch einschätzen können. Eines versprechen wir Ihnen: Bei Fassadenreinigungprofis gibt es keine versteckten Kosten und keine nachträglichen Überraschungen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Kosten pro m² nach Fassadentyp</h3>
+        <p>Der Fassadentyp ist einer der wichtigsten Preisfaktoren. Hier ein Überblick der typischen <strong class="text-primary">Fassadenreinigung Kosten pro m²</strong> in der Schweiz:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-surface">
+                <th class="text-left p-3 font-bold text-primary border-b border-gray-200">Fassadentyp</th>
+                <th class="text-left p-3 font-bold text-primary border-b border-gray-200">Preis pro m²</th>
+                <th class="text-left p-3 font-bold text-primary border-b border-gray-200">Besonderheit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-100">
+                <td class="p-3">Verputzfassade</td>
+                <td class="p-3 font-bold text-accent">ab CHF 3.-</td>
+                <td class="p-3 text-sm">Häufigster Fassadentyp, schonende Niederdruckreinigung</td>
+              </tr>
+              <tr class="border-b border-gray-100 bg-surface/50">
+                <td class="p-3">Sichtbeton</td>
+                <td class="p-3 font-bold text-accent">ab CHF 4.-</td>
+                <td class="p-3 text-sm">Spezielle Reiniger gegen Ausblühungen und Verfärbungen</td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="p-3">WDVS/Wärmedämmung</td>
+                <td class="p-3 font-bold text-accent">ab CHF 4.-</td>
+                <td class="p-3 text-sm">Besonders schonende Methode zum Schutz der Dämmung</td>
+              </tr>
+              <tr class="border-b border-gray-100 bg-surface/50">
+                <td class="p-3">Klinker/Backstein</td>
+                <td class="p-3 font-bold text-accent">ab CHF 5.-</td>
+                <td class="p-3 text-sm">Dampf- oder Niederdruckreinigung je nach Zustand</td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="p-3">Naturstein</td>
+                <td class="p-3 font-bold text-accent">ab CHF 6.-</td>
+                <td class="p-3 text-sm">Spezialreiniger für empfindliche Natursteinoberflächen</td>
+              </tr>
+              <tr class="border-b border-gray-100 bg-surface/50">
+                <td class="p-3">Glasfassade</td>
+                <td class="p-3 font-bold text-accent">ab CHF 8.-</td>
+                <td class="p-3 text-sm">Streifenfreie Reinigung mit Spezialtechnik</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm">Alle Preise sind Richtpreise inkl. MwSt. und beziehen sich auf die reine Reinigungsleistung. Gerüst- oder Hebebühnenkosten werden separat offeriert.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Welche Faktoren beeinflussen den Preis?</h3>
+        <p>Neben dem Fassadentyp spielen folgende Faktoren eine wesentliche Rolle bei der Preisgestaltung:</p>
+        <ul class="space-y-2 pl-0 list-none">
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Fassadenfläche:</strong> Je grösser die Fläche, desto günstiger der m²-Preis. Ab ca. 300 m² profitieren Sie von Mengenrabatten.</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Verschmutzungsgrad:</strong> Leichte Verschmutzung ist günstiger als starker Algen-, Moos- oder Flechtenbefall, der eine Vorbehandlung erfordert.</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Gebäudehöhe:</strong> Ab dem 3. Stockwerk sind Gerüst, Hebebühne oder <a href="/fassadenreinigung-drohne" class="text-accent hover:text-accent-dark underline">Drohne</a> nötig, was Zusatzkosten verursacht.</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Zugänglichkeit:</strong> Enge Verhältnisse, Hindernisse oder spezielle Anforderungen (z.B. bewohntes Gerüst) beeinflussen den Preis.</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Zusatzleistungen:</strong> Schutzbeschichtung, Imprägnierung, <a href="/graffiti-entfernung" class="text-accent hover:text-accent-dark underline">Graffiti-Schutz</a> oder eine <a href="/fassadensanierung" class="text-accent hover:text-accent-dark underline">Fassadensanierung</a> werden separat offeriert.</span></li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Fassadenreinigung Preise im Vergleich</h3>
+        <p>Im Vergleich zu einer Fassadenerneuerung (Neuanstrich) ist eine professionelle Fassadenreinigung deutlich kostengünstiger. Während ein kompletter Fassadenanstrich schnell <strong class="text-primary">CHF 40-80/m²</strong> kosten kann, liegt eine Reinigung bei <strong class="text-primary">CHF 3-8/m²</strong> – ein Bruchteil der Kosten bei vergleichbarem optischem Ergebnis. Die Reinigung verlängert zudem die Lebensdauer der bestehenden Beschichtung und verschiebt den teuren Neuanstrich um Jahre.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Lohnt sich professionelle Fassadenreinigung?</h3>
+        <p>Definitiv. Eine verschmutzte, von Algen und Moos befallene Fassade mindert nicht nur den ästhetischen Eindruck, sondern beschleunigt die Alterung der Bausubstanz. Langfristig führen unterlassene Reinigungen zu teuren <a href="/fassadensanierung" class="text-accent hover:text-accent-dark underline">Sanierungen</a> oder gar einem kompletten Neuanstrich. Regelmässige Fassadenpflege (alle 5-10 Jahre) ist somit eine sinnvolle Investition in den Werterhalt Ihrer Immobilie. Gebäudebesitzer, die regelmässig reinigen lassen, sparen langfristig deutlich gegenüber denen, die erst reagieren, wenn die Fassade bereits stark geschädigt ist.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">So erhalten Sie Ihre kostenlose Offerte</h3>
+        <p>Der Weg zu einer verbindlichen Offerte ist einfach und unkompliziert:</p>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li><strong>Kontaktaufnahme:</strong> Rufen Sie uns an unter <a href={`tel:${siteConfig.phoneRaw}`} class="text-accent font-bold hover:text-accent-dark">{siteConfig.phone}</a> oder nutzen Sie unser Kontaktformular.</li>
+          <li><strong>Kostenlose Besichtigung:</strong> Wir kommen zu Ihnen, beurteilen den Zustand und besprechen Ihre Wünsche.</li>
+          <li><strong>Verbindliche Offerte:</strong> Innerhalb von 2-3 Werktagen erhalten Sie eine transparente Offerte ohne versteckte Kosten.</li>
+          <li><strong>Auftragserteilung:</strong> Erst nach Ihrer Zustimmung beginnen wir mit der Arbeit – zum vereinbarten Preis.</li>
+        </ol>
+
+        <p class="pt-4">Wir sind in <a href="/standorte/zuerich" class="text-accent hover:text-accent-dark underline">Zürich</a>, <a href="/standorte/bern" class="text-accent hover:text-accent-dark underline">Bern</a>, <a href="/standorte/basel" class="text-accent hover:text-accent-dark underline">Basel</a>, <a href="/standorte/luzern" class="text-accent hover:text-accent-dark underline">Luzern</a> und an 14 weiteren Standorten für Sie da. Informieren Sie sich auch über unsere <a href="/fassadenreinigung" class="text-accent hover:text-accent-dark underline">Fassadenreinigung</a>, die <a href="/fassadenreinigung-drohne" class="text-accent hover:text-accent-dark underline">Drohnenreinigung</a> oder unseren Komplettservice für <a href="/dach-fassadenreinigung" class="text-accent hover:text-accent-dark underline">Dach und Fassade</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title="Jetzt kostenlose Offerte erhalten!" subtitle="Transparente Preise, verbindliche Offerte und keine versteckten Kosten – so geht Fassadenreinigung fair." />
+  <FAQ items={faqItems} title="Häufige Fragen zu Fassadenreinigung Kosten" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Kostenlose Offerte anfordern</h2>
+          <p class="text-text-muted mb-6 text-lg">Erfahren Sie den genauen Preis für Ihre Fassadenreinigung – kostenlos und unverbindlich.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Fassadenreinigung Kosten Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Fassadenreinigung",
+    "description": "Transparente Fassadenreinigung Kosten in der Schweiz. Preise ab CHF 3.-/m². Kostenlose Besichtigung und verbindliche Offerte.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "CHF",
+      "lowPrice": "3",
+      "highPrice": "50",
+      "unitText": "pro m²",
+      "offers": [
+        { "@type": "Offer", "name": "Verputzfassade", "price": "3", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Sichtbeton", "price": "4", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Klinker", "price": "5", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Naturstein", "price": "6", "priceCurrency": "CHF", "unitText": "pro m²" },
+        { "@type": "Offer", "name": "Glasfassade", "price": "8", "priceCurrency": "CHF", "unitText": "pro m²" }
+      ]
+    }
+  })} />
+</Layout>

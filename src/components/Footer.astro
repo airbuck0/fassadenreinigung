@@ -1,0 +1,89 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import Logo from './Logo.astro';
+---
+
+<footer class="bg-primary-dark text-white">
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Company Info / NAP -->
+      <div>
+        <Logo class="mb-4 [&_span]:text-white [&_.text-text-muted]:text-gray-300" />
+        <div class="mt-4 space-y-2 text-gray-300 text-sm">
+          <p class="font-semibold text-white">{siteConfig.name}</p>
+          <p>{siteConfig.address.street}</p>
+          <p>{siteConfig.address.zip} {siteConfig.address.city}</p>
+          <p>{siteConfig.address.country}</p>
+          <p class="pt-2">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="text-accent font-bold text-lg hover:text-accent-light transition-colors">
+              {siteConfig.phone}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${siteConfig.email}`} class="hover:text-accent transition-colors">
+              {siteConfig.email}
+            </a>
+          </p>
+          <p class="text-xs text-gray-400 pt-1">{siteConfig.openingHours}</p>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-bold text-lg mb-4 font-heading">Dienstleistungen</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          {siteConfig.services.map(service => (
+            <li>
+              <a href={`/${service.slug}`} class="hover:text-accent transition-colors">
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Locations -->
+      <div>
+        <h3 class="font-bold text-lg mb-4 font-heading">Standorte</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          {siteConfig.locations.slice(0, 10).map(loc => (
+            <li>
+              <a href={`/standorte/${loc.slug}`} class="hover:text-accent transition-colors">
+                Fassadenreinigung {loc.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/standorte" class="text-accent hover:text-accent-light font-medium transition-colors">
+              Alle Standorte &rarr;
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-bold text-lg mb-4 font-heading">Informationen</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li><a href="/fassadenreinigung" class="hover:text-accent transition-colors">Fassadenreinigung</a></li>
+          <li><a href="/fassadenreinigung-kosten" class="hover:text-accent transition-colors">Kosten & Preise</a></li>
+          <li><a href="/graffiti-entfernung" class="hover:text-accent transition-colors">Graffiti Entfernung</a></li>
+          <li><a href="/fassadensanierung" class="hover:text-accent transition-colors">Fassadensanierung</a></li>
+          <li><a href="/blog" class="hover:text-accent transition-colors">Blog & Ratgeber</a></li>
+          <li><a href="/ueber-uns" class="hover:text-accent transition-colors">Über uns</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+      <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Alle Rechte vorbehalten.</p>
+      <div class="flex gap-6">
+        <a href="/impressum" class="hover:text-white transition-colors">Impressum</a>
+        <a href="/datenschutz" class="hover:text-white transition-colors">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>

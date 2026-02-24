@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Warum sollte man Dach und Fassade zusammen reinigen lassen?', answer: 'Die Kombination von Dach- und Fassadenreinigung ist aus mehreren Gründen sinnvoll: Sie sparen Kosten durch gebündelte An- und Abreise, Gerüst- oder Hebebühnenkosten fallen nur einmal an, und das Gebäude erhält ein einheitlich sauberes Erscheinungsbild. Zudem verhindern Sie, dass Schmutz vom ungereinigten Dach auf die frisch gereinigte Fassade heruntergespült wird.' },
+  { question: 'Welche Verunreinigungen werden vom Dach entfernt?', answer: 'Wir entfernen Moos, Flechten, Algen, Laub, Ablagerungen und Schwarzalgen von allen Dachtypen. Nach der Reinigung bieten wir eine Dachbeschichtung an, die das erneute Wachstum von Moos und Flechten hemmt und das Dach vor UV-Strahlung schützt.' },
+  { question: 'Kann jedes Dach gereinigt werden?', answer: 'Grundsätzlich ja. Wir reinigen Ziegel-, Beton-, Schiefer- und Metalldächer. Bei sehr alten oder beschädigten Dächern prüfen wir vorab den Zustand und beraten Sie ehrlich, ob eine Reinigung sinnvoll ist oder ob zuerst Reparaturen nötig sind. Die Begehung und Einschätzung sind kostenlos.' },
+  { question: 'Was kostet die Dach- und Fassadenreinigung als Komplettpaket?', answer: 'Die Kosten hängen von der Grösse des Gebäudes, dem Dachtyp und dem Verschmutzungsgrad ab. Durch die Kombination sparen Sie typischerweise 10-20% im Vergleich zu Einzelaufträgen. Nach der kostenlosen Besichtigung erstellen wir eine transparente Kombi-Offerte.' },
+  { question: 'Zu welcher Jahreszeit sollte man Dach und Fassade reinigen?', answer: 'Ideale Zeiträume sind Frühling (März-Mai) und Herbst (September-November). Im Frühling entfernen wir den Winterschmutz, im Herbst bereiten wir das Gebäude auf den Winter vor. Grundsätzlich reinigen wir aber das ganze Jahr über – bei frostfreien Temperaturen über 5°C.' },
+];
+---
+
+<Layout
+  title="Dach und Fassadenreinigung Schweiz | Komplettservice | Offerte"
+  description="Dach und Fassadenreinigung aus einer Hand ✓ Dachreinigung ✓ Fassadenreinigung ✓ Moosentfernung ✓ Kombi-Angebot ✓ Jetzt Offerte!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Komplettservice Dach & Fassade</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Dach und Fassadenreinigung – <span class="text-accent">Alles aus einer Hand</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Dach und Fassade in einem Durchgang professionell reinigen lassen. <strong>Spart Kosten, spart Zeit</strong> und sorgt für ein einheitlich sauberes Gesamtbild.
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Kombi-Offerte anfordern
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Kombi-Rabatt</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Moosentfernung</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Alles aus einer Hand</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Dach und Fassadenreinigung – Der Komplettservice für Ihr Gebäude</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Dach und Fassade bilden gemeinsam die Aussenhülle Ihres Gebäudes und sind den gleichen Witterungseinflüssen ausgesetzt. Moos, Flechten, Algen und Umweltverschmutzung machen vor keiner Oberfläche halt. Wer nur die Fassade reinigen lässt, riskiert, dass Schmutz und Moos vom Dach auf die frisch gereinigte Fassade heruntergespült werden. Darum bieten wir die <strong class="text-primary">Dach- und Fassadenreinigung</strong> als intelligenten Komplettservice aus einer Hand an – effizient, kostensparend und mit perfektem Ergebnis.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Warum Dach und Fassade zusammen reinigen?</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Kostenvorteil</h4>
+            <p class="text-sm">Bei der Kombi-Reinigung fallen Anfahrt, Gerüst und Hebebühne nur einmal an. Sie sparen typischerweise 10-20% gegenüber Einzelaufträgen. Eine Investition, die sich sofort rechnet.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Einheitliches Ergebnis</h4>
+            <p class="text-sm">Dach und Fassade werden gleichzeitig gereinigt, sodass das Gebäude ein einheitlich sauberes und gepflegtes Erscheinungsbild erhält. Kein optischer Unterschied zwischen Dach und Fassade.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Vermeidung von Wiederverschmutzung</h4>
+            <p class="text-sm">Bei alleiniger Fassadenreinigung kann Schmutz vom Dach erneut die Fassade verunreinigen. Durch den Komplettservice wird dieses Problem von Anfang an vermieden.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Umfassender Gebäudeschutz</h4>
+            <p class="text-sm">Moos auf dem Dach und Algen an der Fassade schaden gleichermassen der Bausubstanz. Mit der Kombi-Reinigung schützen Sie Ihr gesamtes Gebäude in einem Durchgang.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Unsere Dachreinigung im Detail</h3>
+        <p>Bei der Dachreinigung entfernen wir sämtliches Moos, Flechten, Algen und Ablagerungen von Ihrem Dach. Wir arbeiten mit Niederdruck und speziellen Reinigungsmitteln, um die Dachziegel oder -platten nicht zu beschädigen. Lose Ziegel werden gesichert, Dachrinnen und Abläufe gereinigt. Optional bieten wir eine <strong class="text-primary">Dachbeschichtung</strong> an, die das erneute Mooswachstum für Jahre hemmt und das Dach vor UV-Strahlung und Feuchtigkeit schützt.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Kombiniert mit professioneller Fassadenreinigung</h3>
+        <p>Im gleichen Arbeitsgang reinigen wir Ihre <a href="/fassadenreinigung" class="text-accent hover:text-accent-dark underline">Fassade professionell</a> – mit den schonendsten Methoden für Ihren Fassadentyp. Von der Algenentfernung über die Moosentfernung bis zur Russbeseitigung behandeln wir die gesamte Gebäudehülle. Auf Wunsch integrieren wir auch eine <a href="/graffiti-entfernung" class="text-accent hover:text-accent-dark underline">Graffiti-Entfernung</a> oder eine <a href="/fassadensanierung" class="text-accent hover:text-accent-dark underline">Fassadensanierung</a> mit Schutzbeschichtung.</p>
+
+        <p class="pt-2">Informieren Sie sich über die <a href="/fassadenreinigung-kosten" class="text-accent hover:text-accent-dark underline">Fassadenreinigung Kosten</a> oder die Möglichkeiten der <a href="/fassadenreinigung-drohne" class="text-accent hover:text-accent-dark underline">Drohnenreinigung</a> für hohe Gebäude. Unser Komplettservice ist in <a href="/standorte/zuerich" class="text-accent hover:text-accent-dark underline">Zürich</a>, <a href="/standorte/bern" class="text-accent hover:text-accent-dark underline">Bern</a>, <a href="/standorte/basel" class="text-accent hover:text-accent-dark underline">Basel</a>, <a href="/standorte/luzern" class="text-accent hover:text-accent-dark underline">Luzern</a> und 14 weiteren Standorten verfügbar.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title="Dach & Fassade in einem? Kombi-Offerte anfordern!" subtitle="Sparen Sie mit unserem Komplettservice für Dach- und Fassadenreinigung – kostenlose Besichtigung und unverbindliche Offerte." />
+  <FAQ items={faqItems} title="Häufige Fragen zur Dach- und Fassadenreinigung" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Kombi-Offerte anfragen</h2>
+          <p class="text-text-muted mb-6 text-lg">Profitieren Sie vom Kombi-Rabatt für Dach- und Fassadenreinigung. Kostenlose Beratung.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Dach und Fassadenreinigung Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Dach und Fassadenreinigung",
+    "description": "Kombinierte Dach- und Fassadenreinigung aus einer Hand. Moosentfernung, Algenbeseitigung und Schutzbeschichtung als Komplettservice.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "name": "Dach & Fassade Kombi-Reinigung",
+      "description": "Kombi-Offerte für Dach- und Fassadenreinigung mit Rabatt"
+    }
+  })} />
+</Layout>

@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Was ist Fassadenreinigung mit Drohne?', answer: 'Bei der Fassadenreinigung mit Drohne wird eine speziell ausgerüstete Reinigungsdrohne eingesetzt, die an der Fassade entlangfliegt und diese mit Wasser und Reinigungsmittel behandelt. Die Drohne ist mit Sprühdüsen, Bürsten oder Hochdrucklanzen ausgestattet und wird von einem zertifizierten Piloten am Boden gesteuert. So können auch schwer zugängliche Fassaden ohne Gerüst oder Hebebühne gereinigt werden.' },
+  { question: 'Für welche Gebäude eignet sich die Drohnenreinigung?', answer: 'Die Drohnenreinigung eignet sich besonders für hohe Gebäude (ab 4 Stockwerke), schwer zugängliche Fassaden, Gebäude in engen Innenhöfen, Industriebauten und Hochhäuser. Überall dort, wo ein Gerüst unverhältnismässig teuer oder logistisch schwierig wäre, bietet die Drohne eine kosteneffiziente Alternative.' },
+  { question: 'Ist die Drohnenreinigung so gründlich wie die klassische Methode?', answer: 'Ja, bei den meisten Verschmutzungsarten erzielt die Drohnenreinigung gleichwertige Ergebnisse. Bei leichtem bis mittlerem Algen- und Moosbefall sowie Staub und Russ ist die Drohne sehr effektiv. Bei extrem hartnäckigen Verschmutzungen oder wenn eine Nachbehandlung per Hand nötig ist, kann eine kombinierte Methode sinnvoller sein. Wir beraten Sie ehrlich, welche Methode für Ihr Objekt optimal ist.' },
+  { question: 'Wie viel kostet die Fassadenreinigung mit Drohne?', answer: 'Die Drohnenreinigung beginnt ab CHF 5.-/m². Im Vergleich zu einer klassischen Reinigung mit Gerüst (Gerüstkosten von CHF 15-40/m²) können Sie erheblich sparen. Die genauen Kosten hängen von der Fassadenhöhe, der Fläche und dem Verschmutzungsgrad ab. Wir erstellen Ihnen eine transparente Offerte.' },
+  { question: 'Ist die Drohnenreinigung sicher?', answer: 'Ja, absolut. Unsere Drohnenpiloten sind BAZL-zertifiziert und verfügen über umfangreiche Erfahrung. Die Drohnen sind mit Sicherheitssystemen ausgestattet, die einen kontrollierten Flug garantieren. Wir halten alle gesetzlichen Vorschriften ein und verfügen über die notwendigen Bewilligungen und Versicherungen.' },
+];
+---
+
+<Layout
+  title="Fassadenreinigung mit Drohne | Innovative Technologie | Schweiz"
+  description="Fassadenreinigung mit Drohne – die innovative Lösung ✓ Kein Gerüst nötig ✓ Kostensparend ✓ Umweltfreundlich ✓ Jetzt informieren!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Innovative Drohnen-Technologie</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Fassadenreinigung mit <span class="text-accent">Drohne</span> – Innovation für Ihre Fassade
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Kein Gerüst, keine Hebebühne – unsere <strong>Reinigungsdrohnen</strong> reinigen Ihre Fassade effizient, kostensparend und ohne aufwändige Infrastruktur.
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Drohnenreinigung anfragen
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Kein Gerüst nötig</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Kostensparend</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>BAZL-zertifiziert</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Fassadenreinigung mit Drohne – Die Zukunft der Gebäudepflege</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Die <strong class="text-primary">Fassadenreinigung mit Drohne</strong> ist eine der innovativsten Entwicklungen in der Gebäudereinigung. Speziell ausgerüstete Reinigungsdrohnen erreichen jede Fassadenhöhe und jeden Winkel – ohne Gerüst, ohne Hebebühne und ohne aufwändige Absperrungen. Das spart nicht nur Kosten, sondern auch Zeit und reduziert die Belästigung für Anwohner und Passanten auf ein Minimum.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Vorteile der Drohnenreinigung</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Keine Gerüstkosten</h4>
+            <p class="text-sm">Gerüststellung kann schnell CHF 15-40 pro m² kosten. Die Drohne macht das Gerüst überflüssig und spart Ihnen einen grossen Teil der Gesamtkosten. Besonders bei hohen Gebäuden ist die Ersparnis enorm.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schwer zugängliche Fassaden</h4>
+            <p class="text-sm">Enge Innenhöfe, verwinkelte Gebäudeteile oder denkmalgeschützte Fassaden, an denen kein Gerüst befestigt werden darf – die Drohne erreicht Stellen, die mit herkömmlichen Methoden kaum erreichbar sind.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schnelle Durchführung</h4>
+            <p class="text-sm">Ohne Gerüstaufbau und -abbau sparen Sie wertvolle Zeit. Eine Drohnenreinigung ist oft in einem Bruchteil der Zeit abgeschlossen, die eine konventionelle Reinigung benötigen würde.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Umweltfreundlich</h4>
+            <p class="text-sm">Weniger Material, weniger Logistik, weniger CO2. Die Drohne arbeitet elektrisch und verursacht kaum Lärm. In Kombination mit biologisch abbaubaren Reinigungsmitteln eine besonders nachhaltige Lösung.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Wann lohnt sich die Drohnenreinigung?</h3>
+        <p>Die Fassadenreinigung mit Drohne lohnt sich besonders in folgenden Situationen:</p>
+        <ul class="space-y-2 pl-0 list-none">
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Hohe Gebäude</strong> ab 4 Stockwerken, wo Gerüstkosten unverhältnismässig hoch wären</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Schwer zugängliche Bereiche</strong> wie Innenhöfe, schmale Durchgänge oder Hinterfassaden</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Denkmalgeschützte Gebäude</strong>, an denen keine Gerüstverankerungen erlaubt sind</span></li>
+          <li class="flex items-start gap-2"><svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span><strong>Gewerbe- und Industriegebäude</strong> mit grossen Fassadenflächen und laufendem Betrieb</span></li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Kostenvergleich: Drohne vs. Gerüst</h3>
+        <p>Eine Fassadenreinigung mit Drohne kostet ab <strong class="text-primary">CHF 5.-/m²</strong>. Im Vergleich dazu liegen die reinen Gerüstkosten bei einer konventionellen Reinigung bereits bei CHF 15-40/m², zusätzlich zur Reinigung selbst. Bei einem 6-stöckigen Gebäude mit 800 m² Fassadenfläche können Sie mit der Drohnenlösung schnell CHF 10'000 oder mehr sparen. Erfahren Sie mehr auf unserer Seite zu <a href="/fassadenreinigung-kosten" class="text-accent hover:text-accent-dark underline">Fassadenreinigung Kosten</a>.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Sicherheit und Zertifizierung</h3>
+        <p>Unsere Drohnenpiloten sind nach BAZL-Vorschriften (Bundesamt für Zivilluftfahrt) zertifiziert und verfügen über alle notwendigen Bewilligungen. Die Reinigungsdrohnen sind vollversichert und mit modernsten Sicherheitssystemen wie GPS, Hinderniserkennung und automatischer Rückkehrfunktion ausgestattet. Alternativ bieten wir selbstverständlich auch die klassische <a href="/fassadenreinigung" class="text-accent hover:text-accent-dark underline">Fassadenreinigung</a> oder die kombinierte <a href="/dach-fassadenreinigung" class="text-accent hover:text-accent-dark underline">Dach- und Fassadenreinigung</a> an.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title="Interesse an der innovativen Drohnenreinigung?" subtitle="Erfahren Sie, ob die Drohnenreinigung für Ihr Gebäude die optimale Lösung ist – kostenlose Beratung!" />
+  <FAQ items={faqItems} title="Häufige Fragen zur Fassadenreinigung mit Drohne" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Drohnenreinigung anfragen</h2>
+          <p class="text-text-muted mb-6 text-lg">Informieren Sie sich über die Möglichkeiten der Drohnenreinigung für Ihr Gebäude.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Fassadenreinigung mit Drohne Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Fassadenreinigung mit Drohne",
+    "description": "Innovative Fassadenreinigung mit Drohne. Kein Gerüst nötig, kostensparend und umweltfreundlich. Ideal für hohe und schwer zugängliche Gebäude.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "price": "5",
+      "unitText": "pro m²",
+      "name": "Drohnenreinigung Fassade",
+      "description": "Fassadenreinigung mit Drohne ab CHF 5.-/m²"
+    }
+  })} />
+</Layout>

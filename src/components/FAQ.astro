@@ -1,0 +1,49 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  items?: typeof siteConfig.faq;
+  title?: string;
+}
+
+const { items = siteConfig.faq, title = 'Häufig gestellte Fragen' } = Astro.props;
+---
+
+<section class="py-16 md:py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">FAQ</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading">
+        {title}
+      </h2>
+    </div>
+
+    <div class="space-y-3" itemscope itemtype="https://schema.org/FAQPage">
+      {items.map((faq) => (
+        <details
+          class="group bg-surface rounded-xl border border-gray-100 overflow-hidden"
+          itemscope
+          itemprop="mainEntity"
+          itemtype="https://schema.org/Question"
+        >
+          <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-primary hover:text-primary-light transition-colors">
+            <span itemprop="name">{faq.question}</span>
+            <svg class="w-5 h-5 shrink-0 text-text-muted group-open:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-6 pb-4" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-text-muted text-sm leading-relaxed" itemprop="text">{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="text-text-muted text-sm">
+        Weitere Fragen? Rufen Sie uns an:
+        <a href={`tel:${siteConfig.phoneRaw}`} class="font-bold text-primary hover:text-accent transition-colors">{siteConfig.phone}</a>
+      </p>
+    </div>
+  </div>
+</section>

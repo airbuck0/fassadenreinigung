@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<Layout
+  title="Fassadenreinigung Standorte Schweiz | 14 Regionen | Kostenlose Offerte"
+  description="Fassadenreinigungprofis in Ihrer Nähe: Zürich, Basel, Bern, Luzern, Aargau und 9 weitere Regionen. Professionelle Fassadenreinigung in der ganzen Schweiz."
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading mb-4">
+        Fassadenreinigung <span class="text-accent">Standorte</span>
+      </h1>
+      <p class="text-lg text-white/80 max-w-2xl mx-auto mb-8">
+        Wir sind in der ganzen Schweiz für Sie da. Finden Sie Ihren Fassadenreiniger in Ihrer Region.
+      </p>
+      <a href="/#kontakt" class="inline-flex items-center gap-2 bg-cta-red hover:bg-cta-red-dark text-white font-bold px-6 py-3 rounded-xl shadow-lg text-lg transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Kostenlose Offerte
+      </a>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {siteConfig.locations.map(loc => (
+          <a
+            href={`/standorte/${loc.slug}`}
+            class="group flex items-start gap-4 p-6 rounded-xl border border-gray-100 hover:border-primary/30 hover:shadow-lg bg-white transition-all duration-300"
+          >
+            <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-bold text-lg text-primary group-hover:text-primary-light transition-colors">
+                Fassadenreinigung {loc.name}
+              </h2>
+              <p class="text-sm text-text-muted mt-1">
+                Professionelle Fassadenreinigung in {loc.name} ({loc.canton}) – ab CHF 3.-/m²
+              </p>
+              <span class="inline-flex items-center gap-1 text-accent text-sm font-medium mt-2 group-hover:gap-2 transition-all">
+                Mehr erfahren
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-surface">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="text-2xl font-extrabold text-primary font-heading mb-4">Ihre Region nicht dabei?</h2>
+          <p class="text-text-muted mb-4">Kein Problem – wir sind auch ausserhalb der aufgeführten Regionen für Sie da. Kontaktieren Sie uns und wir erstellen Ihnen eine kostenlose Offerte für Ihre Fassadenreinigung.</p>
+          <a href={`tel:${siteConfig.phoneRaw}`} class="inline-flex items-center gap-2 text-accent font-bold text-lg hover:text-accent-dark transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            {siteConfig.phone}
+          </a>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Layout>

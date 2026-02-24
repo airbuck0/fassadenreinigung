@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Wie schnell sollte Graffiti entfernt werden?', answer: 'Je schneller, desto besser. Frische Graffiti lassen sich deutlich einfacher und rückstandsfreier entfernen als eingetrocknete. Idealerweise sollte die Entfernung innerhalb von 24-48 Stunden erfolgen. Bei längerem Einwirken können Farbpigmente tiefer in die Oberfläche eindringen und die Entfernung aufwändiger machen.' },
+  { question: 'Funktioniert die Graffiti-Entfernung auf allen Oberflächen?', answer: 'Ja, wir entfernen Graffiti von allen Oberflächen: Verputz, Beton, Naturstein, Klinker, Holz, Metall und Glas. Für jede Oberfläche setzen wir die passende Methode und spezielle Reinigungsmittel ein, um ein rückstandsfreies Ergebnis ohne Beschädigung der Oberfläche zu erzielen.' },
+  { question: 'Was ist ein Graffitischutz und lohnt er sich?', answer: 'Ein Graffitischutz (auch Anti-Graffiti-Beschichtung) ist eine transparente Schutzschicht, die auf die Fassade aufgetragen wird. Sie verhindert, dass Farbe in die Oberfläche eindringt. Bei erneutem Graffiti-Angriff kann die Farbe einfach abgewaschen werden. Besonders empfehlenswert für Gebäude in graffitianfälligen Gebieten.' },
+  { question: 'Was kostet eine Graffiti-Entfernung?', answer: 'Die Kosten hängen von der Grösse der betroffenen Fläche, der Oberfläche und dem Farbtyp ab. Kleine Flächen beginnen ab CHF 250.-. Für eine genaue Offerte kontaktieren Sie uns – wir beurteilen die Situation vor Ort und erstellen eine verbindliche Kostenaufstellung.' },
+  { question: 'Übernimmt die Versicherung die Kosten für Graffiti-Entfernung?', answer: 'In vielen Fällen ja. Die Gebäudeversicherung oder Sachversicherung deckt häufig die Kosten für Graffiti-Beseitigung ab, da es sich um Sachbeschädigung handelt. Wir erstellen Ihnen eine detaillierte Rechnung für Ihre Versicherung. Prüfen Sie vorab Ihre Police oder fragen Sie bei Ihrem Versicherer nach.' },
+];
+---
+
+<Layout
+  title="Graffiti Entfernung Schweiz | Professionell & Rückstandsfrei | Offerte"
+  description="Professionelle Graffiti Entfernung in der Schweiz ✓ Rückstandsfreie Beseitigung ✓ Alle Oberflächen ✓ Graffitischutz ✓ Jetzt anfragen!"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Schnelle Graffiti-Beseitigung</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Graffiti Entfernung – <span class="text-accent">Schnell, professionell</span> & rückstandsfrei
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Unerwünschte Graffiti an Ihrer Fassade? Unsere Spezialisten entfernen Sprayfarben <strong>rückstandsfrei und schonend</strong> – auf allen Oberflächen. Inkl. Graffitischutz.
+          </p>
+          <a href="#kontakt" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Jetzt Offerte anfordern
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Rückstandsfrei</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Alle Oberflächen</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Inkl. Graffitischutz</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Professionelle Graffiti Entfernung in der Schweiz</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Graffiti an Gebäudefassaden sind nicht nur ein ästhetisches Ärgernis – sie können auch den Wert Ihrer Immobilie mindern und signalisieren Vernachlässigung. Je länger unerwünschte Graffiti an einer Fassade verbleiben, desto schwieriger wird die Entfernung und desto grösser der Schaden an der Oberfläche. Als spezialisierter <strong class="text-primary">Fassadenreiniger</strong> bieten wir eine schnelle, professionelle und rückstandsfreie Graffiti-Beseitigung auf allen Oberflächen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Unsere Methoden zur Graffiti-Entfernung</h3>
+        <p>Jede Oberfläche erfordert eine andere Herangehensweise. Unsere Spezialisten wählen die optimale Methode basierend auf dem Material und der Farbtiefe:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Chemische Entfernung</h4>
+            <p class="text-sm">Spezielle, umweltverträgliche Lösemittel lösen die Farbpigmente schonend von der Oberfläche. Ideal für empfindliche Materialien wie Naturstein und verputzte Fassaden.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Heisswasser-Hochdruck</h4>
+            <p class="text-sm">Kombination aus Heisswasser und kontrolliertem Druck für robuste Oberflächen wie Beton und Klinker. Besonders effektiv bei grossflächigen Graffiti.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Trockeneisstrahlen</h4>
+            <p class="text-sm">Schonendste Methode für denkmalgeschützte Gebäude und empfindliche Oberflächen. Die Farbe wird durch den Temperaturschock abgelöst, ohne die Oberfläche zu beschädigen.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Sandstrahlen</h4>
+            <p class="text-sm">Für besonders hartnäckige Fälle auf robusten Materialien. Feinstes Strahlmittel entfernt auch tief eingedrungene Pigmente zuverlässig.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Anti-Graffiti-Beschichtung: Langfristiger Schutz</h3>
+        <p>Nach der Entfernung empfehlen wir eine <strong class="text-primary">Anti-Graffiti-Beschichtung</strong> (Graffitischutz). Diese transparente Schutzschicht verhindert, dass Sprühfarbe in die Fassadenoberfläche eindringt. Bei einem erneuten Graffiti-Angriff lässt sich die Farbe einfach mit Wasser und mildem Reiniger abwaschen – ohne neue Spezialbehandlung. Die Beschichtung ist unsichtbar, atmungsaktiv und in zwei Varianten erhältlich: als Opferschicht (wird bei jeder Reinigung erneuert) oder als permanente Beschichtung (wiederholte Reinigung ohne Erneuerung).</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Kosten und Vorgehen</h3>
+        <p>Die Kosten für eine Graffiti-Entfernung beginnen ab <strong class="text-primary">CHF 250.-</strong> und hängen von der Grösse der betroffenen Fläche, der Oberfläche und dem Farbtyp ab. In vielen Fällen übernimmt Ihre Gebäude- oder Sachversicherung die Kosten. Wir erstellen eine detaillierte, versicherungsgerechte Rechnung. Kontaktieren Sie uns für eine schnelle Einschätzung und Offerte.</p>
+
+        <p>Erfahren Sie auch mehr über unsere allgemeine <a href="/fassadenreinigung" class="text-accent hover:text-accent-dark underline">Fassadenreinigung</a>, die <a href="/fassadensanierung" class="text-accent hover:text-accent-dark underline">Fassadensanierung</a> oder unsere <a href="/fassadenreinigung-kosten" class="text-accent hover:text-accent-dark underline">transparenten Preise</a>. Wir sind in <a href="/standorte/zuerich" class="text-accent hover:text-accent-dark underline">Zürich</a>, <a href="/standorte/bern" class="text-accent hover:text-accent-dark underline">Bern</a>, <a href="/standorte/basel" class="text-accent hover:text-accent-dark underline">Basel</a> und vielen weiteren Standorten schnell vor Ort.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title="Graffiti an Ihrer Fassade? Wir helfen sofort!" subtitle="Schnelle und rückstandsfreie Graffiti-Entfernung – mit optionalem Graffitischutz für dauerhaften Schutz." />
+  <FAQ items={faqItems} title="Häufige Fragen zur Graffiti Entfernung" />
+
+  <section id="kontakt" class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-2">Kontakt</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary font-heading mb-4">Graffiti-Entfernung anfragen</h2>
+          <p class="text-text-muted mb-6 text-lg">Schildern Sie uns kurz die Situation – wir melden uns schnellstmöglich bei Ihnen.</p>
+          <div class="space-y-4">
+            <a href={`tel:${siteConfig.phoneRaw}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+              <div><div class="font-bold text-lg">{siteConfig.phone}</div><div class="text-sm text-text-muted">Kostenlose Beratung</div></div>
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 text-primary hover:text-accent transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="font-bold">{siteConfig.email}</div><div class="text-sm text-text-muted">E-Mail Kontakt</div></div>
+            </a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Graffiti Entfernung Schweiz",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Fassadenreinigungprofis",
+      "telephone": "+41800XXXXXX",
+      "url": "https://example.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Graffiti Entfernung",
+    "description": "Professionelle Graffiti Entfernung auf allen Oberflächen. Rückstandsfrei, schonend und mit optionaler Anti-Graffiti-Beschichtung.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "price": "250",
+      "name": "Graffiti Entfernung",
+      "description": "Professionelle Graffiti-Beseitigung ab CHF 250.-"
+    }
+  })} />
+</Layout>

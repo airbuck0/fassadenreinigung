@@ -1,0 +1,238 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import TrustBadges from '../../components/TrustBadges.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { locationData } from '../../data/locationContent';
+import { siteConfig } from '../../data/siteConfig';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return Object.keys(locationData).map(slug => ({
+    params: { slug },
+  }));
+};
+
+const { slug } = Astro.params;
+const loc = locationData[slug as string];
+if (!loc) return Astro.redirect('/404');
+
+const title = `Fassadenreinigung ${loc.name} | ${loc.canton} | Kostenlose Offerte`;
+const description = `Fassadenreinigung ${loc.name} ✓ Professionell & schonend ✓ Ab CHF 3.-/m² ✓ Kostenlose Offerte ✓ Umweltfreundliche Reinigung ✓ Fassadenreiniger ${loc.name} ${loc.canton} ☎ ${siteConfig.phone}`;
+
+const nearbyLocations = siteConfig.locations.filter(l => l.slug !== slug).slice(0, 6);
+---
+
+<Layout title={title} description={description}>
+
+  <!-- Location Hero with Form Above the Fold -->
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+      <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-accent rounded-full"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <nav class="text-sm text-white/60 mb-4" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-white transition-colors">Start</a>
+            <span class="mx-2">/</span>
+            <a href="/standorte" class="hover:text-white transition-colors">Standorte</a>
+            <span class="mx-2">/</span>
+            <span class="text-white/90">{loc.name}</span>
+          </nav>
+
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full"></span>
+            <span class="text-sm font-medium">Fassadenreinigung in {loc.name} – Jetzt Offerte anfragen</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Fassadenreinigung <span class="text-accent">{loc.name}</span>
+            <br />
+            <span class="text-2xl sm:text-3xl md:text-4xl">Professionell & schonend</span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ihre Fassade in {loc.name} verdient professionelle Pflege. <strong>Kostenlose Besichtigung</strong> und unverbindliche Offerte – ab <strong>CHF 3.-/m²</strong>.
+          </p>
+
+          <a
+            href="/#kontakt"
+            class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group"
+          >
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Kostenlose Offerte
+          </a>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Offerte {loc.responseTime}
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Ab CHF 3.-/m²
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Umweltfreundlich
+            </span>
+          </div>
+        </div>
+
+        <!-- Form Above the Fold -->
+        <div class="lg:mt-0 mt-2">
+          <ContactForm location={loc.name} />
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <TrustBadges />
+      </div>
+    </div>
+  </section>
+
+  <!-- Unique Location Content -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">
+        Fassadenreinigung in {loc.name} – Professionell & umweltfreundlich
+      </h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>{loc.introText}</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Warum Fassadenreinigungprofis in {loc.name}?</h3>
+        <p>{loc.whyUsText}</p>
+
+        <div class="bg-surface rounded-xl p-6 border border-gray-100">
+          <h4 class="font-bold text-primary mb-3">Fassadenreinigung {loc.name} – Auf einen Blick:</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Offerte:</strong> {loc.responseTime}</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Preise:</strong> ab CHF 3.-/m²</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Öffnungszeiten:</strong> Mo-Fr 07-18, Sa 08-14</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Kanton:</strong> {loc.cantonFull} ({loc.canton})</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Einsatzgebiet in {loc.name} und Umgebung</h3>
+        <p>{loc.areaText}</p>
+
+        {loc.districts.length > 0 && (
+          <div>
+            <h4 class="font-bold text-primary mb-2">Wir bedienen folgende Gebiete:</h4>
+            <div class="flex flex-wrap gap-2">
+              {loc.districts.map(d => (
+                <span class="inline-block bg-surface px-3 py-1 rounded-full text-sm text-text-muted border border-gray-100">{d}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Gebäudetypen in {loc.name}</h3>
+        <p>{loc.buildingTypes}</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Wetter & Fassadenbelastung in {loc.name}</h3>
+        <p>{loc.weatherImpact}</p>
+
+        {loc.localTips && loc.localTips.length > 0 && (
+          <div class="bg-accent/5 rounded-xl p-6 border border-accent/20">
+            <h3 class="text-xl font-bold text-primary font-heading mb-3">Lokale Tipps für {loc.name}</h3>
+            <ul class="space-y-3">
+              {loc.localTips.map(tip => (
+                <li class="flex items-start gap-2">
+                  <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <ProcessSteps />
+
+  <CTABanner
+    title={`Fassadenreinigung in ${loc.name} gewünscht?`}
+    subtitle={`Kostenlose Besichtigung und unverbindliche Offerte für Ihre Fassade in ${loc.name}. Jetzt anfragen!`}
+  />
+
+  <!-- Location-specific FAQ with Schema -->
+  <FAQ items={loc.faq} title={`Häufige Fragen zur Fassadenreinigung ${loc.name}`} />
+
+  <!-- Nearby Locations -->
+  <section class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-primary font-heading">
+          Fassadenreinigung in weiteren Regionen
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        {nearbyLocations.map(l => (
+          <a
+            href={`/standorte/${l.slug}`}
+            class="group flex items-center gap-2 p-3 rounded-xl border border-gray-100 hover:border-primary/30 hover:shadow-md bg-white transition-all"
+          >
+            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span class="font-medium text-sm text-primary">{l.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Schema.org Markup -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": `Fassadenreinigungprofis ${loc.name}`,
+    "url": `https://example.ch/standorte/${loc.slug}`,
+    "telephone": siteConfig.phoneRaw,
+    "email": siteConfig.email,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": loc.name,
+      "addressRegion": loc.cantonFull,
+      "addressCountry": "CH"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "priceRange": "CHF 3 - CHF 25 pro m²",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": loc.name
+    }
+  })} />
+</Layout>

@@ -1,0 +1,286 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { blogPosts } from '../../data/blogPosts';
+import { siteConfig } from '../../data/siteConfig';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return blogPosts.map(post => ({
+    params: { slug: post.slug },
+  }));
+};
+
+const { slug } = Astro.params;
+const post = blogPosts.find(p => p.slug === slug);
+if (!post) return Astro.redirect('/404');
+
+// Get related posts: same category first, then recent, exclude current
+const relatedPosts = blogPosts
+  .filter(p => p.slug !== post.slug)
+  .sort((a, b) => {
+    const aMatch = a.category === post.category ? 1 : 0;
+    const bMatch = b.category === post.category ? 1 : 0;
+    if (aMatch !== bMatch) return bMatch - aMatch;
+    return new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime();
+  })
+  .slice(0, 3);
+
+const formatDate = (dateStr: string) => {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.metaDescription,
+  "author": {
+    "@type": "Organization",
+    "name": post.author,
+    "url": `https://${siteConfig.domain}`
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": siteConfig.name,
+    "url": `https://${siteConfig.domain}`,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `https://${siteConfig.domain}/favicon.svg`
+    }
+  },
+  "datePublished": post.publishDate,
+  "dateModified": post.publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://${siteConfig.domain}/blog/${post.slug}`
+  },
+  "articleSection": post.category,
+  "inLanguage": "de-CH"
+};
+---
+
+<Layout title={`${post.title} | ${siteConfig.name} Blog`} description={post.metaDescription}>
+
+  <!-- Article Header -->
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+      <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <nav class="text-sm text-white/60 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Start</a>
+        <span class="mx-2">/</span>
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <span class="mx-2">/</span>
+        <span class="text-white/90">{post.title}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="inline-flex items-center bg-accent/20 text-accent border border-accent/30 rounded-full px-3 py-1 text-sm font-semibold">
+          {post.category}
+        </span>
+        <span class="text-white/60 text-sm">{formatDate(post.publishDate)}</span>
+        <span class="text-white/40">|</span>
+        <span class="text-white/60 text-sm">{post.readingTime}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-6">
+        {post.title}
+      </h1>
+
+      <div class="flex items-center gap-3 text-white/70 text-sm">
+        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+        </div>
+        <span>{post.author}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Content -->
+  <section class="py-12 md:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4">
+      <article class="article-content" set:html={post.content} />
+
+      <!-- Tags -->
+      <div class="mt-12 pt-8 border-t border-gray-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-primary">Tags:</span>
+          {post.tags.map(tag => (
+            <span class="inline-block bg-surface text-text-muted text-sm px-3 py-1 rounded-full border border-gray-100">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .article-content {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: var(--color-text-muted);
+    }
+
+    .article-content h2 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 768px) {
+      .article-content h2 {
+        font-size: 1.875rem;
+      }
+    }
+
+    .article-content h3 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 768px) {
+      .article-content h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    .article-content h4 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-content p {
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+
+    .article-content a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+      transition: text-decoration-color 0.2s;
+    }
+
+    .article-content a:hover {
+      text-decoration-color: var(--color-primary);
+    }
+
+    .article-content strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    .article-content ul,
+    .article-content ol {
+      margin-top: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+    }
+
+    .article-content ul {
+      list-style-type: disc;
+    }
+
+    .article-content ol {
+      list-style-type: decimal;
+    }
+
+    .article-content li {
+      margin-bottom: 0.375rem;
+      line-height: 1.7;
+    }
+
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-content th {
+      color: var(--color-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    .article-content td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .article-content tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+
+  <!-- CTA Banner -->
+  <CTABanner
+    title="Fassadenreinigung gewünscht?"
+    subtitle="Fordern Sie jetzt eine kostenlose und unverbindliche Offerte an. Wir beraten Sie gerne!"
+  />
+
+  <!-- Related Articles -->
+  {relatedPosts.length > 0 && (
+    <section class="py-16 md:py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-primary font-heading">
+            Weitere Artikel zum Thema
+          </h2>
+          <p class="text-text-muted mt-2">Lesen Sie auch diese hilfreichen Ratgeber</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedPosts.map(related => (
+            <a href={`/blog/${related.slug}`} class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300">
+              <div class="p-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-xs font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-full">{related.category}</span>
+                  <span class="text-xs text-text-muted">{related.readingTime}</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary font-heading mb-2 group-hover:text-primary-light transition-colors leading-snug">
+                  {related.title}
+                </h3>
+                <p class="text-sm text-text-muted leading-relaxed line-clamp-3">
+                  {related.excerpt}
+                </p>
+                <div class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                  Weiterlesen
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Article Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+</Layout>
